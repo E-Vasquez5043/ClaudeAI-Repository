@@ -1,0 +1,122 @@
+/* Impeccable Design System - CSS Variables */
+
+:root {
+  /* Typography */
+  --font-family-heading: system-ui, -apple-system, sans-serif;
+  --font-family-body: system-ui, -apple-system, sans-serif;
+  --font-family-mono: 'Courier New', monospace;
+
+  /* Color Palette (OKLCH) */
+  /* Update these with your actual OKLCH values from DESIGN.md */
+  --color-primary: oklch(50% 0.2 240);
+  --color-secondary: oklch(45% 0.15 200);
+  --color-accent: oklch(60% 0.2 30);
+
+  --color-background: oklch(99% 0 0);
+  --color-surface: oklch(98% 0 0);
+  --color-text: oklch(20% 0 0);
+  --color-text-secondary: oklch(40% 0 0);
+  --color-border: oklch(85% 0 0);
+
+  --color-success: oklch(60% 0.15 142);
+  --color-warning: oklch(65% 0.2 68);
+  --color-error: oklch(55% 0.2 29);
+  --color-info: oklch(55% 0.2 200);
+
+  /* Spacing (8px base unit) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 600ms;
+  --easing-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --easing-in: cubic-bezier(0.32, 0, 0.67, 0);
+
+  /* Responsive Breakpoints */
+  --breakpoint-mobile: 320px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1024px;
+  --breakpoint-wide: 1440px;
+}
+
+/* Reset & Foundation */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-heading);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 { font-size: 2.5rem; margin-bottom: var(--space-lg); }
+h2 { font-size: 2rem; margin-bottom: var(--space-md); }
+h3 { font-size: 1.5rem; margin-bottom: var(--space-md); }
+h4 { font-size: 1.25rem; margin-bottom: var(--space-sm); }
+h5 { font-size: 1.125rem; margin-bottom: var(--space-sm); }
+h6 { font-size: 1rem; margin-bottom: var(--space-sm); }
+
+p {
+  margin-bottom: var(--space-md);
+}
+
+code {
+  font-family: var(--font-family-mono);
+  background-color: var(--color-surface);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: 4px;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
+
+  .container {
+    padding: var(--space-lg);
+  }
+}
+
+/* Focus State (Accessibility) */
+button:focus,
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Placeholder for components */
+/* Button, Card, Form, Navigation components to be added */
