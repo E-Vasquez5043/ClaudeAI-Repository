@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCNA/CCNP Basics — NetEngineer Toolkit</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <nav class="site-nav" aria-label="Primary">
+        <div class="nav-inner">
+            <a class="brand" href="../index.html">NetEngineer Toolkit</a>
+            <ul class="nav-links">
+                <li><a href="ccna-ccnp.html" class="active">CCNA/CCNP</a></li>
+                <li><a href="automation-devnet.html">Automation</a></li>
+                <li><a href="ai-foundations.html">AI Foundations</a></li>
+                <li><a href="subnet-calculator.html">Subnet Calc</a></li>
+                <li><a href="vlan-builder.html">VLAN Builder</a></li>
+                <li><a href="routing-protocols.html">Routing</a></li>
+                <li><a href="cli-commands.html">CLI Reference</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>CCNA / CCNP Basics</h1>
+        <p>Core fundamentals covered across CCNA (200-301) and CCNP Enterprise (ENCOR/ENARSI) certifications.</p>
+
+        <h2>OSI and TCP/IP Models</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>OSI Layer</th><th>TCP/IP Layer</th><th>Examples / PDU</th></tr></thead>
+                <tbody>
+                    <tr><td>7. Application</td><td rowspan="3">Application</td><td>HTTP, DNS, SSH, DHCP — Data</td></tr>
+                    <tr><td>6. Presentation</td><td>TLS, encoding — Data</td></tr>
+                    <tr><td>5. Session</td><td>NetBIOS, RPC — Data</td></tr>
+                    <tr><td>4. Transport</td><td>Transport</td><td>TCP, UDP — Segment/Datagram</td></tr>
+                    <tr><td>3. Network</td><td>Internet</td><td>IPv4, IPv6, ICMP, routing — Packet</td></tr>
+                    <tr><td>2. Data Link</td><td rowspan="2">Network Access</td><td>Ethernet, VLANs, ARP — Frame</td></tr>
+                    <tr><td>1. Physical</td><td>Cabling, signaling — Bits</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Switching Fundamentals</h2>
+        <p><strong>MAC address table</strong> — switches learn source MAC-to-port mappings and forward unicast frames only out the correct port; unknown-unicast/broadcast frames flood.</p>
+        <p><strong>VLANs</strong> — logically segment a broadcast domain across one or more switches; trunk links (802.1Q) carry multiple VLANs tagged between switches.</p>
+        <p><strong>Spanning Tree Protocol (STP/RSTP/MST)</strong> — prevents Layer 2 loops by blocking redundant paths; port roles are root, designated, and blocking (alternate).</p>
+        <p><strong>EtherChannel</strong> — bundles multiple physical links into one logical link for bandwidth and redundancy (PAgP/LACP).</p>
+
+        <h2>Routing Fundamentals</h2>
+        <p><strong>Routing table</strong> — longest prefix match determines the outbound interface/next hop for a packet's destination.</p>
+        <p><strong>Administrative distance</strong> — trustworthiness of a route source when multiple protocols advertise the same destination (lower wins): connected (0), static (1), EIGRP (90), OSPF (110), RIP (120).</p>
+        <p><strong>Static vs. dynamic routing</strong> — static routes are manually configured and predictable; dynamic routing protocols (OSPF, EIGRP, BGP) adapt automatically to topology changes.</p>
+
+        <h2>WAN Concepts</h2>
+        <p><strong>WAN technologies</strong> — MPLS, leased lines, DMVPN, and SD-WAN interconnect geographically separate sites.</p>
+        <p><strong>NAT</strong> — translates private (RFC 1918) addresses to public addresses for internet-bound traffic (static NAT, dynamic NAT, PAT/NAT overload).</p>
+        <p><strong>QoS</strong> — classifies and prioritizes traffic (voice/video over bulk data) using markings like DSCP and queuing mechanisms.</p>
+
+        <h2>Security Fundamentals</h2>
+        <p><strong>Port security</strong> — restricts which MAC addresses may connect to a switch port.</p>
+        <p><strong>AAA</strong> — Authentication, Authorization, and Accounting for device and network access control.</p>
+        <p><strong>ACLs</strong> — standard (source-only) and extended (source/destination/protocol/port) access control lists filter traffic.</p>
+    </main>
+
+    <footer>NetEngineer Toolkit &mdash; static reference, no data leaves your browser.</footer>
+</body>
+</html>

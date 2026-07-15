@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routing Protocols — NetEngineer Toolkit</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <nav class="site-nav" aria-label="Primary">
+        <div class="nav-inner">
+            <a class="brand" href="../index.html">NetEngineer Toolkit</a>
+            <ul class="nav-links">
+                <li><a href="ccna-ccnp.html">CCNA/CCNP</a></li>
+                <li><a href="automation-devnet.html">Automation</a></li>
+                <li><a href="ai-foundations.html">AI Foundations</a></li>
+                <li><a href="subnet-calculator.html">Subnet Calc</a></li>
+                <li><a href="vlan-builder.html">VLAN Builder</a></li>
+                <li><a href="routing-protocols.html" class="active">Routing</a></li>
+                <li><a href="cli-commands.html">CLI Reference</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>Routing Protocols</h1>
+        <p>Comparison of the routing protocols covered on CCNA/CCNP, with baseline IOS configuration snippets.</p>
+
+        <h2>Comparison</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Protocol</th><th>Type</th><th>Metric</th><th>AD</th><th>Notes</th></tr></thead>
+                <tbody>
+                    <tr><td>Static</td><td>Manual</td><td>n/a</td><td>1</td><td>No convergence delay; doesn't adapt to topology changes</td></tr>
+                    <tr><td>RIPv2</td><td>Distance-vector</td><td>Hop count (max 15)</td><td>120</td><td>Legacy; simple but slow convergence, small networks only</td></tr>
+                    <tr><td>EIGRP</td><td>Advanced distance-vector</td><td>Bandwidth/delay composite</td><td>90 (internal)</td><td>Cisco-proprietary (now open standard); fast convergence via DUAL</td></tr>
+                    <tr><td>OSPF</td><td>Link-state</td><td>Cost (based on bandwidth)</td><td>110</td><td>Open standard; area-based hierarchy; widely used in enterprise</td></tr>
+                    <tr><td>IS-IS</td><td>Link-state</td><td>Cost</td><td>115</td><td>Common in large service-provider networks</td></tr>
+                    <tr><td>BGP</td><td>Path-vector</td><td>Path attributes (AS-path, etc.)</td><td>20 (eBGP) / 200 (iBGP)</td><td>Internet/inter-AS routing standard; policy-driven, not fastest-path</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Static Routing</h2>
+        <pre><code>ip route 10.10.20.0 255.255.255.0 10.10.10.1
+ip route 0.0.0.0 0.0.0.0 203.0.113.1</code></pre>
+
+        <h2>OSPF (single area)</h2>
+        <pre><code>router ospf 1
+ router-id 1.1.1.1
+ network 10.10.10.0 0.0.0.255 area 0
+ network 10.10.20.0 0.0.0.255 area 0
+ passive-interface default
+ no passive-interface GigabitEthernet0/1</code></pre>
+        <p>Neighbor states progress: Down → Init → 2-Way → ExStart → Exchange → Loading → Full. DR/BDR election occurs on multi-access (broadcast) segments.</p>
+
+        <h2>EIGRP</h2>
+        <pre><code>router eigrp 100
+ network 10.10.10.0 0.0.0.255
+ network 10.10.20.0 0.0.0.255
+ no auto-summary
+ eigrp router-id 1.1.1.1</code></pre>
+        <p>Uses DUAL (Diffusing Update Algorithm) to guarantee loop-free paths and instant fallback to a pre-computed feasible successor when available.</p>
+
+        <h2>BGP (eBGP peering)</h2>
+        <pre><code>router bgp 65001
+ neighbor 203.0.113.1 remote-as 65002
+ network 198.51.100.0 mask 255.255.255.0</code></pre>
+        <p>Path selection is attribute-based, not shortest-path: weight → local preference → locally originated → AS-path length → origin type → MED → eBGP over iBGP → lowest IGP metric to next hop, then router-ID tiebreak.</p>
+    </main>
+
+    <footer>NetEngineer Toolkit &mdash; static reference, no data leaves your browser.</footer>
+</body>
+</html>

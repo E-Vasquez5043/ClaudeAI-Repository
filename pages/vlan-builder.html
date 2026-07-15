@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VLAN Builder — NetEngineer Toolkit</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <nav class="site-nav" aria-label="Primary">
+        <div class="nav-inner">
+            <a class="brand" href="../index.html">NetEngineer Toolkit</a>
+            <ul class="nav-links">
+                <li><a href="ccna-ccnp.html">CCNA/CCNP</a></li>
+                <li><a href="automation-devnet.html">Automation</a></li>
+                <li><a href="ai-foundations.html">AI Foundations</a></li>
+                <li><a href="subnet-calculator.html">Subnet Calc</a></li>
+                <li><a href="vlan-builder.html" class="active">VLAN Builder</a></li>
+                <li><a href="routing-protocols.html">Routing</a></li>
+                <li><a href="cli-commands.html">CLI Reference</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>VLAN Builder</h1>
+        <p>Define VLANs and generate Cisco IOS configuration for Layer 2 (VLAN database) and Layer 3 (SVI) setups. IDs, names, and subnets are validated for conflicts before config is generated.</p>
+
+        <section class="tool-panel">
+            <h2 style="margin-top:0">VLANs</h2>
+            <div id="vlan-rows"></div>
+            <button type="button" id="add-vlan-row" class="btn btn-secondary">+ Add VLAN</button>
+
+            <div id="vlan-errors" style="margin-top: var(--space-md)"></div>
+
+            <div style="margin-top: var(--space-lg)">
+                <button type="button" id="generate-config" class="btn btn-primary">Generate Config</button>
+            </div>
+        </section>
+
+        <section class="tool-panel">
+            <h2 style="margin-top:0">Generated Configuration</h2>
+            <pre id="vlan-output" class="output-panel"></pre>
+        </section>
+    </main>
+
+    <footer>NetEngineer Toolkit &mdash; static reference, no data leaves your browser.</footer>
+    <script src="../js/vlan-builder.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automation (DevNet) Foundations — NetEngineer Toolkit</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <nav class="site-nav" aria-label="Primary">
+        <div class="nav-inner">
+            <a class="brand" href="../index.html">NetEngineer Toolkit</a>
+            <ul class="nav-links">
+                <li><a href="ccna-ccnp.html">CCNA/CCNP</a></li>
+                <li><a href="automation-devnet.html" class="active">Automation</a></li>
+                <li><a href="ai-foundations.html">AI Foundations</a></li>
+                <li><a href="subnet-calculator.html">Subnet Calc</a></li>
+                <li><a href="vlan-builder.html">VLAN Builder</a></li>
+                <li><a href="routing-protocols.html">Routing</a></li>
+                <li><a href="cli-commands.html">CLI Reference</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>Automation (DevNet) Foundations</h1>
+        <p>Core building blocks for Cisco DevNet Associate (200-901) and network automation practice.</p>
+
+        <h2>Why Automate</h2>
+        <p>Manual CLI configuration doesn't scale past a handful of devices. Automation gives repeatable, auditable, version-controlled changes and reduces human error during large rollouts.</p>
+
+        <h2>APIs</h2>
+        <p><strong>REST</strong> — the dominant API style for network device and controller management; uses HTTP verbs (GET, POST, PUT, PATCH, DELETE) against resource URLs, typically returning JSON.</p>
+        <p><strong>NETCONF</strong> — XML-based protocol (RFC 6241) for configuration management, using operations like <code>get-config</code>, <code>edit-config</code>, and <code>commit</code> over SSH.</p>
+        <p><strong>RESTCONF</strong> — a RESTful HTTP mapping of NETCONF/YANG, allowing NETCONF-modeled data to be accessed via standard REST calls.</p>
+        <p><strong>YANG</strong> — data modeling language that defines the structure of configuration and operational data used by NETCONF/RESTCONF.</p>
+
+        <h2>Python for Network Automation</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Library</th><th>Use Case</th></tr></thead>
+                <tbody>
+                    <tr><td><code>netmiko</code></td><td>SSH-based CLI automation across many vendor platforms</td></tr>
+                    <tr><td><code>napalm</code></td><td>Vendor-agnostic abstraction for getters and config push (Cisco, Juniper, Arista)</td></tr>
+                    <tr><td><code>ncclient</code></td><td>NETCONF client for Python</td></tr>
+                    <tr><td><code>requests</code></td><td>General-purpose REST API calls</td></tr>
+                    <tr><td><code>pyats / genie</code></td><td>Cisco's test automation and parsing framework for structured CLI output</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Ansible</h2>
+        <p>Agentless configuration management using YAML playbooks. Network modules (e.g. <code>cisco.ios.ios_config</code>) push idempotent configuration changes via SSH or APIs without installing agents on network devices.</p>
+        <pre><code>- name: Configure VLAN 10
+  cisco.ios.ios_vlans:
+    config:
+      - vlan_id: 10
+        name: SALES
+    state: merged</code></pre>
+
+        <h2>Telemetry</h2>
+        <p><strong>SNMP</strong> — legacy polling-based monitoring (still widely deployed).</p>
+        <p><strong>Model-driven telemetry (MDT)</strong> — devices proactively stream YANG-modeled operational data (gRPC/gNMI) to collectors, reducing polling overhead and latency versus SNMP.</p>
+        <p><strong>Syslog</strong> — event/log messages exported for centralized logging and alerting.</p>
+
+        <h2>CI/CD for Network Config</h2>
+        <p>Treat network configuration as code: store configs/playbooks in Git, run automated linting/validation in CI (e.g. GitHub Actions), and require review before changes are pushed to production devices.</p>
+    </main>
+
+    <footer>NetEngineer Toolkit &mdash; static reference, no data leaves your browser.</footer>
+</body>
+</html>

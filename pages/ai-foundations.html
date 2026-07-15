@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Foundations — NetEngineer Toolkit</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <nav class="site-nav" aria-label="Primary">
+        <div class="nav-inner">
+            <a class="brand" href="../index.html">NetEngineer Toolkit</a>
+            <ul class="nav-links">
+                <li><a href="ccna-ccnp.html">CCNA/CCNP</a></li>
+                <li><a href="automation-devnet.html">Automation</a></li>
+                <li><a href="ai-foundations.html" class="active">AI Foundations</a></li>
+                <li><a href="subnet-calculator.html">Subnet Calc</a></li>
+                <li><a href="vlan-builder.html">VLAN Builder</a></li>
+                <li><a href="routing-protocols.html">Routing</a></li>
+                <li><a href="cli-commands.html">CLI Reference</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>AI Foundations for Network Engineers</h1>
+        <p>Educational reference on where AI/ML concepts intersect with network operations. This page is informational — it does not call any AI service.</p>
+
+        <h2>Why This Matters Now</h2>
+        <p>Networks generate huge volumes of telemetry (logs, metrics, flow data). AI/ML techniques are increasingly used to make sense of that data faster than manual analysis, and Cisco's DevNet and certification tracks now include AI-adjacent operational concepts (AIOps).</p>
+
+        <h2>AIOps</h2>
+        <p><strong>AIOps (AI for IT Operations)</strong> applies machine learning to operational data — logs, metrics, traces, and events — to automate correlation, reduce noise, and surface root cause faster than manual triage across dashboards.</p>
+
+        <h2>Anomaly Detection</h2>
+        <p>Instead of static thresholds (e.g. "alert if CPU &gt; 90%"), anomaly detection models learn a baseline of "normal" behavior per device/interface/flow and flag statistically significant deviations — catching issues static thresholds miss (e.g. gradual link degradation, unusual traffic patterns that indicate a security event).</p>
+        <p>Common approaches: statistical baselining (z-score, moving average), clustering (identifying outlier devices/flows), and supervised classification when labeled incident data exists.</p>
+
+        <h2>Predictive Maintenance</h2>
+        <p>Using historical telemetry (interface error rates, optical power levels, temperature, memory utilization trends) to predict hardware failure or capacity exhaustion before it causes an outage, enabling proactive replacement/scaling instead of reactive firefighting.</p>
+
+        <h2>Network Traffic Classification</h2>
+        <p>ML models can classify encrypted traffic by behavioral patterns (packet timing, size distributions) rather than deep packet inspection — used for QoS policy, capacity planning, and detecting anomalous application behavior without decrypting payloads.</p>
+
+        <h2>Core ML Concepts Worth Knowing</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+                <tbody>
+                    <tr><td>Supervised learning</td><td>Model trained on labeled examples (e.g. "this flow pattern = malicious")</td></tr>
+                    <tr><td>Unsupervised learning</td><td>Model finds structure/clusters in unlabeled data (e.g. grouping similar traffic flows)</td></tr>
+                    <tr><td>Feature</td><td>A measurable input variable (e.g. packet loss rate, jitter, CPU%)</td></tr>
+                    <tr><td>Model drift</td><td>Model accuracy degrades over time as real-world patterns change — requires retraining</td></tr>
+                    <tr><td>False positive rate</td><td>Critical metric for alerting systems — too high, and engineers ignore alerts (alert fatigue)</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Where This Shows Up in Cisco Products</h2>
+        <p>Examples of AI-assisted networking tooling: Cisco ThousandEyes (AI-assisted root cause), DNA Center / Catalyst Center (AI network assurance and anomaly detection), and Webex AI-driven meeting analytics. Understanding the underlying concepts helps you evaluate what these tools are actually doing rather than treating them as a black box.</p>
+    </main>
+
+    <footer>NetEngineer Toolkit &mdash; static reference, no data leaves your browser.</footer>
+</body>
+</html>

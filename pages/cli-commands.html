@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cisco CLI Command Reference — NetEngineer Toolkit</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <nav class="site-nav" aria-label="Primary">
+        <div class="nav-inner">
+            <a class="brand" href="../index.html">NetEngineer Toolkit</a>
+            <ul class="nav-links">
+                <li><a href="ccna-ccnp.html">CCNA/CCNP</a></li>
+                <li><a href="automation-devnet.html">Automation</a></li>
+                <li><a href="ai-foundations.html">AI Foundations</a></li>
+                <li><a href="subnet-calculator.html">Subnet Calc</a></li>
+                <li><a href="vlan-builder.html">VLAN Builder</a></li>
+                <li><a href="routing-protocols.html">Routing</a></li>
+                <li><a href="cli-commands.html" class="active">CLI Reference</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>Cisco CLI Command Reference</h1>
+        <p>Essential IOS/IOS-XE commands every networker working with Cisco architectures should know. Filter by keyword or category.</p>
+
+        <div class="field" style="max-width: 400px">
+            <label for="cli-filter">Filter commands</label>
+            <input type="text" id="cli-filter" placeholder="e.g. ospf, interface, vlan" autocomplete="off">
+        </div>
+
+        <div class="table-wrap">
+            <table id="cli-table">
+                <thead><tr><th>Category</th><th>Command</th><th>Description</th></tr></thead>
+                <tbody>
+                    <tr data-category="general"><td>General</td><td><code>show running-config</code></td><td>Display the active configuration</td></tr>
+                    <tr data-category="general"><td>General</td><td><code>show startup-config</code></td><td>Display the config saved to NVRAM</td></tr>
+                    <tr data-category="general"><td>General</td><td><code>copy running-config startup-config</code></td><td>Save current config so it persists across reload</td></tr>
+                    <tr data-category="general"><td>General</td><td><code>write memory</code></td><td>Shorthand to save the running config</td></tr>
+                    <tr data-category="general"><td>General</td><td><code>show version</code></td><td>Display IOS version, uptime, hardware, license info</td></tr>
+                    <tr data-category="general"><td>General</td><td><code>reload</code></td><td>Reboot the device</td></tr>
+
+                    <tr data-category="interface"><td>Interface</td><td><code>show ip interface brief</code></td><td>Quick status/IP summary of all interfaces</td></tr>
+                    <tr data-category="interface"><td>Interface</td><td><code>show interfaces</code></td><td>Detailed interface stats: status, errors, counters, duplex/speed</td></tr>
+                    <tr data-category="interface"><td>Interface</td><td><code>interface GigabitEthernet0/1</code></td><td>Enter interface configuration mode</td></tr>
+                    <tr data-category="interface"><td>Interface</td><td><code>no shutdown</code></td><td>Administratively enable an interface</td></tr>
+                    <tr data-category="interface"><td>Interface</td><td><code>ip address 10.0.0.1 255.255.255.0</code></td><td>Assign an IPv4 address to an interface</td></tr>
+                    <tr data-category="interface"><td>Interface</td><td><code>description UPLINK-TO-CORE</code></td><td>Set a human-readable interface description</td></tr>
+
+                    <tr data-category="vlan"><td>VLAN</td><td><code>vlan 10</code></td><td>Create/enter a VLAN in the VLAN database</td></tr>
+                    <tr data-category="vlan"><td>VLAN</td><td><code>name SALES</code></td><td>Name the current VLAN</td></tr>
+                    <tr data-category="vlan"><td>VLAN</td><td><code>switchport mode access</code></td><td>Set a port to access mode</td></tr>
+                    <tr data-category="vlan"><td>VLAN</td><td><code>switchport access vlan 10</code></td><td>Assign an access port to a VLAN</td></tr>
+                    <tr data-category="vlan"><td>VLAN</td><td><code>switchport mode trunk</code></td><td>Set a port to trunk mode (802.1Q)</td></tr>
+                    <tr data-category="vlan"><td>VLAN</td><td><code>switchport trunk allowed vlan 10,20,30</code></td><td>Restrict VLANs permitted on a trunk</td></tr>
+                    <tr data-category="vlan"><td>VLAN</td><td><code>show vlan brief</code></td><td>Display VLAN database and assigned ports</td></tr>
+
+                    <tr data-category="routing"><td>Routing</td><td><code>ip route 0.0.0.0 0.0.0.0 &lt;next-hop&gt;</code></td><td>Configure a default static route</td></tr>
+                    <tr data-category="routing"><td>Routing</td><td><code>router ospf 1</code></td><td>Enter OSPF process configuration</td></tr>
+                    <tr data-category="routing"><td>Routing</td><td><code>router eigrp 100</code></td><td>Enter EIGRP process configuration</td></tr>
+                    <tr data-category="routing"><td>Routing</td><td><code>router bgp 65001</code></td><td>Enter BGP process configuration</td></tr>
+                    <tr data-category="routing"><td>Routing</td><td><code>show ip route</code></td><td>Display the IPv4 routing table</td></tr>
+                    <tr data-category="routing"><td>Routing</td><td><code>show ip ospf neighbor</code></td><td>Display OSPF neighbor adjacency states</td></tr>
+                    <tr data-category="routing"><td>Routing</td><td><code>show ip protocols</code></td><td>Display active routing protocol configuration summary</td></tr>
+                    <tr data-category="routing"><td>Routing</td><td><code>show ip bgp summary</code></td><td>Display BGP neighbor session states and prefix counts</td></tr>
+
+                    <tr data-category="troubleshooting"><td>Troubleshooting</td><td><code>ping &lt;address&gt;</code></td><td>Test basic Layer 3 reachability</td></tr>
+                    <tr data-category="troubleshooting"><td>Troubleshooting</td><td><code>traceroute &lt;address&gt;</code></td><td>Show the hop-by-hop path to a destination</td></tr>
+                    <tr data-category="troubleshooting"><td>Troubleshooting</td><td><code>show interfaces status</code></td><td>Quick per-port link status/VLAN/duplex table</td></tr>
+                    <tr data-category="troubleshooting"><td>Troubleshooting</td><td><code>show cdp neighbors</code></td><td>Display directly connected Cisco devices</td></tr>
+                    <tr data-category="troubleshooting"><td>Troubleshooting</td><td><code>show mac address-table</code></td><td>Display learned MAC-to-port mappings</td></tr>
+                    <tr data-category="troubleshooting"><td>Troubleshooting</td><td><code>show arp</code></td><td>Display the ARP cache (IP-to-MAC mappings)</td></tr>
+                    <tr data-category="troubleshooting"><td>Troubleshooting</td><td><code>show spanning-tree</code></td><td>Display STP root bridge, port roles, and states</td></tr>
+                    <tr data-category="troubleshooting"><td>Troubleshooting</td><td><code>show logging</code></td><td>Display the local log buffer</td></tr>
+                    <tr data-category="troubleshooting"><td>Troubleshooting</td><td><code>debug ip routing</code></td><td>Real-time debug of routing table changes (use sparingly in production)</td></tr>
+
+                    <tr data-category="security"><td>Security</td><td><code>enable secret &lt;password&gt;</code></td><td>Set an encrypted privileged EXEC password</td></tr>
+                    <tr data-category="security"><td>Security</td><td><code>service password-encryption</code></td><td>Encrypt clear-text passwords stored in the config</td></tr>
+                    <tr data-category="security"><td>Security</td><td><code>switchport port-security</code></td><td>Enable port security on an access port</td></tr>
+                    <tr data-category="security"><td>Security</td><td><code>switchport port-security maximum 1</code></td><td>Limit the number of learned MAC addresses on a port</td></tr>
+                    <tr data-category="security"><td>Security</td><td><code>access-list 100 permit tcp any any eq 443</code></td><td>Define an extended ACL entry</td></tr>
+                    <tr data-category="security"><td>Security</td><td><code>ip access-group 100 in</code></td><td>Apply an ACL to an interface, inbound direction</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p id="cli-no-results" class="error-message" style="display:none">No commands match your filter.</p>
+    </main>
+
+    <footer>NetEngineer Toolkit &mdash; static reference, no data leaves your browser.</footer>
+    <script>
+        (function () {
+            const input = document.getElementById("cli-filter");
+            const rows = Array.from(document.querySelectorAll("#cli-table tbody tr"));
+            const noResults = document.getElementById("cli-no-results");
+
+            input.addEventListener("input", () => {
+                const term = input.value.trim().toLowerCase();
+                let visibleCount = 0;
+                rows.forEach((row) => {
+                    const match = row.textContent.toLowerCase().includes(term);
+                    row.style.display = match ? "" : "none";
+                    if (match) visibleCount++;
+                });
+                noResults.style.display = visibleCount === 0 ? "block" : "none";
+            });
+        })();
+    </script>
+</body>
+</html>

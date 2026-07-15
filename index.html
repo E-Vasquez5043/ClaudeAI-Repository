@@ -3,14 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Impeccable Project</title>
+    <title>NetEngineer Toolkit</title>
+    <meta name="description" content="Reference material and working tools for network engineers: CCNA/CCNP basics, DevNet automation, AI foundations, subnet calculator, VLAN builder, routing protocols, and Cisco CLI commands.">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Welcome to Your Impeccable Design Project</h1>
-        <p>This project is initialized with professional design principles.</p>
-        <p>Edit <code>PRODUCT.md</code> and <code>DESIGN.md</code> to define your vision, then use <code>/impeccable craft</code> to begin building.</p>
-    </div>
+    <nav class="site-nav" aria-label="Primary">
+        <div class="nav-inner">
+            <a class="brand" href="index.html">NetEngineer Toolkit</a>
+            <ul class="nav-links">
+                <li><a href="pages/ccna-ccnp.html">CCNA/CCNP</a></li>
+                <li><a href="pages/automation-devnet.html">Automation</a></li>
+                <li><a href="pages/ai-foundations.html">AI Foundations</a></li>
+                <li><a href="pages/subnet-calculator.html">Subnet Calc</a></li>
+                <li><a href="pages/vlan-builder.html">VLAN Builder</a></li>
+                <li><a href="pages/routing-protocols.html">Routing</a></li>
+                <li><a href="pages/cli-commands.html">CLI Reference</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>NetEngineer Toolkit</h1>
+        <p>A single reference and working toolset for network engineers and students studying CCNA, CCNP, and DevNet automation. No sign-up, no backend — everything runs locally in your browser.</p>
+
+        <div class="card-grid">
+            <a class="nav-card" href="pages/ccna-ccnp.html">
+                <span class="tag">Reference</span>
+                <h3>CCNA / CCNP Basics</h3>
+                <p>OSI &amp; TCP/IP models, switching fundamentals, routing fundamentals, and WAN concepts.</p>
+            </a>
+            <a class="nav-card" href="pages/automation-devnet.html">
+                <span class="tag">Reference</span>
+                <h3>Automation (DevNet) Foundations</h3>
+                <p>APIs, NETCONF/RESTCONF, Python and Ansible for network automation, telemetry basics.</p>
+            </a>
+            <a class="nav-card" href="pages/ai-foundations.html">
+                <span class="tag">Reference</span>
+                <h3>AI Foundations</h3>
+                <p>AIOps, anomaly detection, and predictive maintenance concepts for modern network operations.</p>
+            </a>
+            <a class="nav-card" href="pages/subnet-calculator.html">
+                <span class="tag">Tool</span>
+                <h3>IPv4 / IPv6 Subnet Calculator</h3>
+                <p>Compute network, broadcast, host range, and wildcard mask for IPv4 and IPv6 prefixes.</p>
+            </a>
+            <a class="nav-card" href="pages/vlan-builder.html">
+                <span class="tag">Tool</span>
+                <h3>VLAN Builder</h3>
+                <p>Generate Layer 2 and Layer 3 (SVI) Cisco IOS VLAN configuration with conflict validation.</p>
+            </a>
+            <a class="nav-card" href="pages/routing-protocols.html">
+                <span class="tag">Reference</span>
+                <h3>Routing Protocols</h3>
+                <p>Static routing, RIP, EIGRP, OSPF, and BGP — comparison table and baseline config snippets.</p>
+            </a>
+            <a class="nav-card" href="pages/cli-commands.html">
+                <span class="tag">Reference</span>
+                <h3>Cisco CLI Command Reference</h3>
+                <p>Searchable list of essential show, configuration, and troubleshooting commands.</p>
+            </a>
+        </div>
+    </main>
+
+    <footer>NetEngineer Toolkit &mdash; static reference, no data leaves your browser.</footer>
 </body>
 </html>
